@@ -822,3 +822,63 @@ a {
     display: inline-flex;
   }
 }
+
+/* Optional anatomy explorer within the existing assessment. */
+.muscle-viewer {
+  width: 100%;
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+.muscle-viewer-heading { margin-bottom: .85rem; }
+.muscle-eyebrow {
+  color: var(--teal, #24766b);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.muscle-viewer h3 { margin: .2rem 0 0; }
+.muscle-viewer canvas {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 40vw, 370px);
+  margin-top: .8rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  touch-action: none;
+  cursor: grab;
+}
+.muscle-viewer canvas:active { cursor: grabbing; }
+.muscle-viewer canvas:focus-visible, .muscle-controls button:focus-visible {
+  outline: 2px solid var(--blue, #237e70);
+  outline-offset: 3px;
+}
+.muscle-controls { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0; }
+.muscle-controls button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-page);
+  color: var(--navy);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  padding: .4rem .7rem;
+  cursor: pointer;
+}
+.muscle-controls button:hover { border-color: var(--teal, #24766b); }
+.muscle-status, .muscle-note { color: var(--text-muted); font-size: .78rem; line-height: 1.5; }
+.muscle-names { color: var(--navy); font-size: .9rem; font-weight: 600; margin: .25rem 0 .6rem; }
+.muscle-toggle {
+  background: var(--teal, #24766b);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: .5rem .75rem;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: .5rem;
+}
+.muscle-toggle:disabled { opacity: .5; cursor: default; }
