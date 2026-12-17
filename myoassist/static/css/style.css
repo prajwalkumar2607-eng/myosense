@@ -882,3 +882,8 @@ a {
   margin-bottom: .5rem;
 }
 .muscle-toggle:disabled { opacity: .5; cursor: default; }
+/* Warm studio backdrop for the detailed anatomical mesh. */
+.muscle-viewer canvas {
+  height: clamp(340px, 45vw, 500px);
+  background: radial-gradient(ellipse at 45% 38%, #aaa194 0%, #82796e 65%, #655e55 100%);
+}
