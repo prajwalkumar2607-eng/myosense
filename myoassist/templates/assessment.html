@@ -106,6 +106,34 @@
     </div>
 
     <div id="selectedChips" class="selected-chips"></div>
+
+    <section id="muscleViewer" class="muscle-viewer" aria-labelledby="muscleViewerTitle">
+      <div class="muscle-viewer-heading">
+        <div>
+          <span class="muscle-eyebrow">Anatomy explorer</span>
+          <h3 id="muscleViewerTitle">3D muscle view</h3>
+        </div>
+      </div>
+      <label for="muscleRegion" class="form-label">Explore a region</label>
+      <select id="muscleRegion" class="form-control">
+        <option value="">Full body</option>
+        {% for region in ["Neck", "Shoulders", "Chest", "Abdomen", "Upper back", "Lower back", "Hips", "Arms", "Elbows", "Wrists", "Thighs", "Knees", "Calves", "Ankles"] %}
+        <option value="{{ region }}">{{ region }}</option>
+        {% endfor %}
+      </select>
+      <canvas tabindex="0" aria-label="Interactive three-dimensional muscle model. Use arrow keys to rotate and plus or minus to zoom."></canvas>
+      <div class="muscle-controls" aria-label="Model controls">
+        <button type="button" data-camera="front">Front</button>
+        <button type="button" data-camera="back">Back</button>
+        <button type="button" data-camera="out" aria-label="Zoom out">−</button>
+        <button type="button" data-camera="in" aria-label="Zoom in">+</button>
+        <button type="button" data-camera="reset">Reset</button>
+      </div>
+      <button type="button" id="muscleToggle" class="muscle-toggle" disabled>Add region to assessment</button>
+      <p id="muscleStatus" class="muscle-status" aria-live="polite"></p>
+      <p id="muscleNames" class="muscle-names"></p>
+      <p class="muscle-note">Drag to rotate. Use the controls to zoom. This simplified anatomical model shows nearby muscles and tendons. It cannot identify the cause of pain.</p>
+    </section>
   </div>
 
   <!-- Right: Muscle Pain Questionnaire -->
@@ -194,6 +222,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/muscle-viewer.js') }}"></script>
 <script>
 const selectedRegions = new Set();
 
@@ -202,6 +231,7 @@ function switchView(view) {
   document.getElementById('backView').style.display = view === 'back' ? 'block' : 'none';
   document.getElementById('btnFront').classList.toggle('active', view === 'front');
   document.getElementById('btnBack').classList.toggle('active', view === 'back');
+  document.dispatchEvent(new CustomEvent('muscle-view-change', {detail: view}));
 }
 
 function syncRegionUI() {
@@ -232,7 +262,12 @@ function toggleRegion(region) {
     selectedRegions.add(region);
   }
   syncRegionUI();
+  document.dispatchEvent(new CustomEvent('muscle-region-selection', {
+    detail: {region, selected: selectedRegions.has(region), remaining: Array.from(selectedRegions)}
+  }));
 }
+
+document.addEventListener('muscle-toggle-region', e => toggleRegion(e.detail));
 
 document.querySelectorAll('.body-region').forEach(el => {
   el.addEventListener('click', () => toggleRegion(el.dataset.region));
