@@ -116,11 +116,13 @@
       </div>
       <label for="muscleRegion" class="form-label">Explore a region</label>
       <select id="muscleRegion" class="form-control">
-        <option value="">Full body</option>
+        <option value="">Upper-body overview</option>
+        <option value="full">Full body</option>
         {% for region in ["Neck", "Shoulders", "Chest", "Abdomen", "Upper back", "Lower back", "Hips", "Arms", "Elbows", "Wrists", "Thighs", "Knees", "Calves", "Ankles"] %}
         <option value="{{ region }}">{{ region }}</option>
         {% endfor %}
       </select>
+      <p id="muscleLoading" class="muscle-status" role="status">Loading detailed 3D anatomy…</p>
       <canvas tabindex="0" aria-label="Interactive three-dimensional muscle model. Use arrow keys to rotate and plus or minus to zoom."></canvas>
       <div class="muscle-controls" aria-label="Model controls">
         <button type="button" data-camera="front">Front</button>
@@ -132,7 +134,8 @@
       <button type="button" id="muscleToggle" class="muscle-toggle" disabled>Add region to assessment</button>
       <p id="muscleStatus" class="muscle-status" aria-live="polite"></p>
       <p id="muscleNames" class="muscle-names"></p>
-      <p class="muscle-note">Drag to rotate. Use the controls to zoom. This simplified anatomical model shows nearby muscles and tendons. It cannot identify the cause of pain.</p>
+      <p class="muscle-note">Drag to rotate. Use the controls to zoom. This educational model shows nearby muscles. It cannot identify the cause of pain.</p>
+      <p class="muscle-note">Model adapted from <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> and BodyParts3D, via <a href="https://github.com/tiralonghipol/free-muscles" target="_blank" rel="noopener">Free Muscle</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
     </section>
   </div>
 
