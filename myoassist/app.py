@@ -18,7 +18,7 @@ from flask import (
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from assessment_engine import analyze_muscle_assessment
-from chatbot_engine import generate_chat_response
+from chatbot_engine import CHATBOT_LANGUAGES, generate_chat_response
 from database import get_db_connection, init_db
 
 app = Flask(__name__)
@@ -115,7 +115,12 @@ def exercises_page():
 
 @app.route("/chatbot")
 def chatbot_page():
-    return render_template("chatbot.html", active_page="chatbot", user=get_current_user())
+    return render_template(
+        "chatbot.html",
+        active_page="chatbot",
+        user=get_current_user(),
+        chatbot_languages=CHATBOT_LANGUAGES,
+    )
 
 
 @app.route("/progress")
@@ -527,12 +532,13 @@ def api_chat():
     data = request.get_json(silent=True) or {}
     message = str(data.get("message", "")).strip()
     include_context = bool(data.get("include_context", True))
+    language = str(data.get("language", "en")).strip().lower()
 
     if not message:
         return jsonify({"error": "Please enter a message."}), 400
 
     assessment_context = get_latest_assessment_for_request() if include_context else None
-    result = generate_chat_response(message, assessment_context)
+    result = generate_chat_response(message, assessment_context, language)
 
     user_id = session.get("user_id")
     if user_id:

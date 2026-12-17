@@ -24,6 +24,8 @@ class HybridRow(dict):
 
 
 def _row_factory(cursor):
+    if cursor.description is None:
+        return lambda values: values
     names = [column.name for column in cursor.description]
     return lambda values: HybridRow(zip(names, values))
 
@@ -190,6 +192,7 @@ def init_db() -> None:
     )
     if DATABASE_URL:
         schema = re.sub(r"INTEGER PRIMARY KEY AUTOINCREMENT", "BIGSERIAL PRIMARY KEY", schema)
+        schema = re.sub(r"(user_id|exercise_id) INTEGER NOT NULL", r"\1 BIGINT NOT NULL", schema)
         schema = re.sub(r"DATETIME DEFAULT CURRENT_TIMESTAMP", "TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP", schema)
     cur.executescript(schema)
 
