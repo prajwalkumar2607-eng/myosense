@@ -1,4 +1,4 @@
-"""End-to-end verification tests for MyoAssist."""
+"""End-to-end verification tests for Myosense."""
 
 import os
 import tempfile
