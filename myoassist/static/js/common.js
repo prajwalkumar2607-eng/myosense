@@ -1,4 +1,4 @@
-/* Shared utilities for MyoAssist */
+/* Shared utilities for Myosense */
 
 function showToast(message, type = 'info') {
   const container = document.getElementById('toastContainer');
