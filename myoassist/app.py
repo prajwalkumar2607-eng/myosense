@@ -1,4 +1,4 @@
-"""Main Flask application for MyoAssist."""
+"""Main Flask application for Myosense."""
 
 import json
 import os
@@ -29,6 +29,14 @@ app.config.update(
     SESSION_COOKIE_SECURE=os.environ.get("VERCEL", "").lower() == "1",
     PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 30,
 )
+
+@app.before_request
+def redirect_legacy_hostname():
+    """Keep old bookmarks working at the canonical Myosense address."""
+    if request.host.split(":", 1)[0].lower() == "myosence.vercel.app":
+        target = request.full_path if request.query_string else request.path
+        return redirect("https://myosense.vercel.app" + target, code=308)
+
 
 # Initialize database on startup
 init_db()
