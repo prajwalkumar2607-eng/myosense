@@ -1,6 +1,6 @@
-# MyoAssist
+# Myosense
 
-An educational muscle health and movement care website. MyoAssist combines a guided symptom assessment, safety-screened mobility education, an assistant, and personal progress tracking.
+An educational muscle health and movement care website. Myosense combines a guided symptom assessment, safety-screened mobility education, an assistant, and personal progress tracking.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-When `DATABASE_URL` is set to a Neon PostgreSQL connection string, MyoAssist uses Neon. Without it, local development uses SQLite. Set `MYOASSIST_SECRET_KEY` to a private random value before deployment.
+When `DATABASE_URL` is set to a Neon PostgreSQL connection string, Myosense uses Neon. Without it, local development uses SQLite. Set `MYOASSIST_SECRET_KEY` to a private random value before deployment.
 
 ## Deploy on Vercel
 
@@ -30,4 +30,4 @@ Import this repository in Vercel using the repository root. Add `DATABASE_URL` a
 9. Store hosted user data in Neon PostgreSQL.
 10. Use the responsive website on mobile or desktop.
 
-MyoAssist is educational. It does not diagnose or replace advice from a qualified health professional.
+Myosense is educational. It does not diagnose or replace advice from a qualified health professional.
