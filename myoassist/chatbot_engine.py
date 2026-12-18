@@ -376,7 +376,7 @@ def _knowledge_base_reply(message: str, assessment_context: Optional[Dict[str, A
     # Default helpful educational response
     return (
         f"{ctx_prefix if assessment_context else ''}I can help explain muscle anatomy, common reasons for muscle tightness or soreness, "
-        "safe stretching principles, and how to interpret your **MyoAssist** assessment observations.\n\n"
+        "safe stretching principles, and how to interpret your **Myosense** assessment observations.\n\n"
         "Try asking about:\n"
         "- *Why do my muscles feel tight?*\n"
         "- *What is the difference between muscle strain and muscle soreness?*\n"
@@ -418,7 +418,7 @@ def generate_chat_response(
     openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
 
     system_prompt = (
-        "You are MyoAssist AI, an educational muscle-health assistant. "
+        "You are Myosense AI, an educational muscle-health assistant. "
         "You are NOT a doctor or physiotherapist. Never diagnose conditions, prescribe medications, "
         "or guarantee that an exercise will cure pain. For severe pain, chest pain, numbness, weakness, "
         "or major injuries, advise urgent medical assessment instead of stretches. "
